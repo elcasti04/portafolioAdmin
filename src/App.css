@@ -1,0 +1,154 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: #090d16;
+  font-family: 'Segoe UI', sans-serif;
+  color: white;
+}
+
+/* Contenedor principal */
+main {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Luces de fondo */
+main::before {
+  content: '';
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: #2563eb;
+  filter: blur(150px);
+  opacity: 0.15;
+  top: -150px;
+  left: -100px;
+  pointer-events: none;
+}
+
+main::after {
+  content: '';
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: #9333ea;
+  filter: blur(150px);
+  opacity: 0.12;
+  bottom: -150px;
+  right: -100px;
+  pointer-events: none;
+}
+
+/* Formulario */
+form {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 35px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  background: #111827;
+  border: 1px solid #273449;
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* Línea superior */
+form::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #2563eb, #a855f7);
+  border-radius: 18px 18px 0 0;
+}
+
+/* Etiquetas */
+form label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #d1d5db;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Inputs */
+form input {
+  width: 100%;
+  height: 48px;
+  padding: 0 15px;
+  background: #0b1220;
+  border: 1px solid #293548;
+  border-radius: 9px;
+  outline: none;
+  color: white;
+  font-size: 14px;
+  transition: 0.3s ease;
+}
+
+form input::placeholder {
+  color: #64748b;
+}
+
+form input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* Botón */
+form button {
+  width: 100%;
+  height: 48px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+  margin-top: 5px;
+}
+
+form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+  filter: brightness(1.15);
+}
+
+form button:active {
+  transform: scale(0.98);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  main {
+    padding: 15px;
+  }
+
+  form {
+    padding: 35px 23px;
+  }
+}
