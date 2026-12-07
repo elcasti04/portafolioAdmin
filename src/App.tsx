@@ -1,9 +1,11 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import './App.css'
+import { useNavigate } from 'react-router-dom'
 
 function App() {
   const [correo, setCorreo] = useState('')
   const [contraseña, setContraseña] = useState('')
+  const navigate = useNavigate()
 
   useEffect(() => {
     
@@ -32,7 +34,8 @@ function App() {
         localStorage.setItem('token', datos.token)
       }
 
-      window.location.href = 'https://portafolioadmin.netlify.app/dashboard'
+      navigate('/dashboard')
+      
       
     } catch (error) {
       console.error(error)
