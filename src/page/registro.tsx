@@ -41,7 +41,7 @@ const registro = async (e: FormEvent<HTMLFormElement>) => {
 
         alert('Registro exitoso')
 
-        window.location.href = 'http://localhost:5173'
+        window.location.href = 'portafolioadmin.netlify.app'
     } catch (error) {
         alert(error)
         console.error(error)

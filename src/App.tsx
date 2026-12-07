@@ -32,7 +32,7 @@ function App() {
         localStorage.setItem('token', datos.token)
       }
 
-      window.location.href = 'http://localhost:5173/dashboard'
+      window.location.href = 'https://portafolioadmin.netlify.app/dashboard'
       
     } catch (error) {
       console.error(error)
