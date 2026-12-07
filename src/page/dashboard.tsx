@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, type FormEvent } from 'react'
 import '../style/dashboard.css'
 
 export const Dashboard = () => {
@@ -200,7 +200,7 @@ useEffect(() => {
 
 }, [])
 
-    const deletedOpinion = async (id) => {
+    const deletedOpinion = async (id: number) => {
         try {
 
             const res = await fetch(`${API_URL}/opiniones/${id}`, {
@@ -221,7 +221,7 @@ useEffect(() => {
         }
     }
 
-    const deletedUser = async (id) => {
+    const deletedUser = async (id: number) => {
         try {
 
             const res = await fetch(`${API_URL}/usuario/${id}`, {
@@ -240,7 +240,7 @@ useEffect(() => {
         }
     }
 
-    const createProject = async (e: React.FormEvent<HTMLFormElement>) => {
+    const createProject = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault()
         try {
             // console.log('Datos que voy a enviar:', newProject)
@@ -276,7 +276,7 @@ useEffect(() => {
         }
     }
 
-    const deletedProject = async (id) => {
+    const deletedProject = async (id: number) => {
         try {
             
             const res = await fetch(`${API_URL}/proyectos/${id}`, {
@@ -296,7 +296,7 @@ useEffect(() => {
         }
     }
 
-    const deletedCertificado = async (id) => {
+    const deletedCertificado = async (id: number) => {
         try {
             
             const res = await fetch(`${API_URL}/certificados/${id}`, {
@@ -315,7 +315,7 @@ useEffect(() => {
         }
     }
 
-    const createCertificado = async (e: React.FormEvent<HTMLFormElement>) => {
+    const createCertificado = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault()
 
         try {

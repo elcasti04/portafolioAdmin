@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, type FormEvent } from "react"
 
 export const Registro = () => {
 
@@ -11,7 +11,7 @@ const [password, setPassword] = useState('')
 
 const API_URL = import.meta.env.VITE_API_URL
 
-const registro = async (e) => {
+const registro = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
 
     if(password !== adminPassword){
@@ -77,7 +77,7 @@ const registro = async (e) => {
                 </label>
                 </>
             )}
-            <button onSubmit={registro}>Registrar</button>
+            <button type="submit">Registrar</button>
         </form>
 
         </>

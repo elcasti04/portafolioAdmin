@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import './App.css'
 
 function App() {
@@ -9,7 +9,7 @@ function App() {
     
   }) 
 
-  const iniciarSesion = async (e) => {
+  const iniciarSesion = async (e: FormEvent<HTMLFormElement>) => {
       e.preventDefault()
     try {
       const respuesta = await fetch('https://portafolio-back-k94u.onrender.com/login', {
